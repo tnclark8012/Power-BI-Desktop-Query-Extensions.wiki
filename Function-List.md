@@ -12,7 +12,7 @@ Checks if all text characters are upper case. Returns false if any special chara
 Separates camelCased and PascalCased words with spaces  
 * *Example:* <code> Utils\[SplitCamelCase\]("PowerQuery TotallyRocks") = "Power Query Totally Rocks" </code>
 
-**SplitColumnNames**  (_table_ as table)
+**SplitColumnNames**  (_table_ as table)  
 Renames all camelCased and PascalCased columns with <code>SplitCamelCase</code>
 
 **SplitColumnText** (_table_ as table, _columnNames_ as list)  
