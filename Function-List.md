@@ -1,3 +1,10 @@
+##<a href="#text">**Table**</a>  
+###<a href="#text-functions">**Functions**</a>  
+**SplitColumnNames**  (_table_ as table)  
+Renames all camelCased and PascalCased columns with <code>SplitCamelCase</code>
+* *Example:* <code> Utils\[SplitColumnNames\](MyTable) </code>
+  
+---
 ##<a href="#text">**Text**</a>  
 ###<a href="#text-values">**Values**</a>  
 **Alphabet**  
