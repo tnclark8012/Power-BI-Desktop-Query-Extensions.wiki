@@ -9,4 +9,4 @@ Welcome to the power-query-extentions wiki!
 ![Create](https://cloud.githubusercontent.com/assets/1501159/5770648/52c12b38-9ce2-11e4-8a3e-63ac136a7c2c.png)
 
 ## Use it!   
- Table.AddColumn(GeographyTable, "State is Capitalized", each PQ\[IsUpperCase\](\[State Abbrev\]))
+ **=Table.AddColumn( GeographyTable, "State is Capitalized", each PQ\[IsUpperCase\]( \[State Abbrev\] ) )**
