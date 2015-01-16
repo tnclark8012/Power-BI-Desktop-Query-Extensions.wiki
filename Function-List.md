@@ -1,23 +1,22 @@
-<a href="#text">**Text Functions**</a>  
+##<a href="#text">**Text**</a>  
+###<a href="#text-values">**Values**</a>  
+**Alphabet**  
+*Description:* All letters of the alphabet as a text string  
 
-Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
-All letters of the alphabet as a text string
+###<a href="#text-functions">**Functions**</a>  
+**SplitCamelCase**  
+Separates camelCased and PascalCased words with spaces  
+* *Example:* <code> Utils\[SplitCamelCase\]("PowerQuery TotallyRocks") = "Power Query Totally Rocks" </code>
 
+**SplitColumnNames**  
+Renames all camelCased and PascalCased columns with <code>SplitCamelCase</code>
 
- // Is text all uppercase? returns false if any non-alpha characters are present
- IsUpperCase = (text as text) => List.AllTrue(List.Transform(Text.ToList(text), (letter)=>Text.Contains(Alphabet, letter) and letter = Text.Upper(letter))),
+**SplitColumnText**  
+Runs <code>SplitCamelCase</code> on all specified columns, replacing values like "SomeValue" with "Some Value"  
+*Signature:* (table as table, columnNames as list)  
+*Example:* <code> Utils\[SplitColumnText\](MyTable, {"Column1", "Column2"}) </code>
 
-
-
- // Splits camelCased and PascalCased text and separates by a space. Ex: "thisIsAColumn" -> "this Is A Column"
- SplitCamelCase = (text as nullable text) => if text is null then null else List.Accumulate(Text.ToList(text),"", (state, current) => let
-       PreviousLetter = Text.End(state, 1),
-       Ignore = (text as text) => text = " " or text = "."
-       in state & (if not IsUpperCase(PreviousLetter) and not Ignore(PreviousLetter) and not Ignore(current) and IsUpperCase(current) then " " else "" )& current),
-
-
-
- // Splits camelCased and PascalCased column names. 
- SplitColumnNames = (table as table) => Table.RenameColumns(table, List.Transform(Table.ColumnNames(table), each {_, SplitCamelCase(_)})), 
- // Splits camelCased and PascalCased text in a column. 
- SplitColumnText = (table as table, columns as list) => if List.Count(columns) = 0 then table else Table.TransformColumns(@SplitColumnText(table, List.Skip(columns, 1)), {{List.First(columns), SplitCamelCase}})
+**IsUpperCase**  
+Checks if all text characters are upper case. Returns false if any special characters exist
+*Signature:* (text as nullable text)  
+*Example:* <code> Utils\[IsUpperCase\]("TRUE") </code>
