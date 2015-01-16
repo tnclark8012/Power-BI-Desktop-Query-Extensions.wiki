@@ -1,4 +1,4 @@
-<a href="#text">**Text Functions**</a>
+<a href="#text">**Text Functions**</a>  
 
 Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
 All letters of the alphabet as a text string
