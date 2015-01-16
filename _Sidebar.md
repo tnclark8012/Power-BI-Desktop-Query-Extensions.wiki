@@ -1,4 +1,4 @@
-# Contents
+# Function Types
 * [Table][table]
 * [Text][text]
 
